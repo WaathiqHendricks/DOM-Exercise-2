@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Profile Card</title>
+</head>
+<head>
+    <style>
+        .active-status {
+            background-color: #d4ffd4;
+            border: 2px solid #28a745;
+        }
+
+        #profileCard {
+            width: 270px;
+            padding: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: 0.3s;
+            margin: 20px auto;
+        }
+
+        #profileCard img {
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 6px 0;
+            padding: 8px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background-color: #005fcc;
+        }
+
+        .editBox {
+            display: none;
+            margin-top: 8px;
+        }
+
+        .editBox input {
+            width: 95%;
+            padding: 6px;
+            margin-bottom: 5px;
+        }
+
+        .editBox button {
+            background-color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="profileCard">
+        <img id="profileImage" src="https://i.pinimg.com/736x/1d/b9/18/1db918fe2b5dff69f35186ad20cc1752.jpg" width="100" height="100" alt="Profile Image">
+        <h2 id="profileName">Homer Simpson</h2>
+        <p id="profileRole">Software Developer</p>
+        <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+        <button id="updateNameBtn">Update Name</button>
+        <div id="nameEditBox" class="editBox">
+            <input type="text" id="newNameInput" placeholder="Enter new name">
+            <button id="saveNameBtn">Save Name</button>
+        </div>
+
+        <button id="updateRoleBtn">Update Role</button>
+        <div id="roleEditBox" class="editBox">
+            <input type="text" id="newRoleInput" placeholder="Enter new role">
+            <button id="saveRoleBtn">Save Role</button>
+        </div>
+
+        <button id="toggleStatusBtn">Toggle Active Status</button>
+
+        <button id="changeImageBtn">Change Image</button>
+        <div id="imageEditBox" class="editBox">
+            <input type="text" id="newImageInput" placeholder="Enter new image URL">
+            <button id="saveImageBtn">Save Image</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("updateNameBtn").addEventListener("click", () => {
+            document.getElementById("nameEditBox").style.display = "block";
+        });
+
+        document.getElementById("saveNameBtn").addEventListener("click", () => {
+            const newName = document.getElementById("newNameInput").value;
+            if (newName.trim() !== "") {
+                document.getElementById("profileName").textContent = newName;
+                document.getElementById("nameEditBox").style.display = "none";
+            }
+        });
+
+        document.getElementById("updateRoleBtn").addEventListener("click", () => {
+            document.getElementById("roleEditBox").style.display = "block";
+        });
+
+        document.getElementById("saveRoleBtn").addEventListener("click", () => {
+            const newRole = document.getElementById("newRoleInput").value;
+            if (newRole.trim() !== "") {
+                document.getElementById("profileRole").textContent = newRole;
+                document.getElementById("roleEditBox").style.display = "none";
+            }
+        });
+
+        document.getElementById("toggleStatusBtn").addEventListener("click", () => {
+            document.getElementById("profileCard").classList.toggle("active-status");
+        });
+
+        document.getElementById("changeImageBtn").addEventListener("click", () => {
+            document.getElementById("imageEditBox").style.display = "block";
+        });
+
+        document.getElementById("saveImageBtn").addEventListener("click", () => {
+            const newImage = document.getElementById("newImageInput").value;
+            if (newImage.trim() !== "") {
+                document.getElementById("profileImage").src = newImage;
+                document.getElementById("imageEditBox").style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
